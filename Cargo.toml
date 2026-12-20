@@ -1,0 +1,20 @@
+[package]
+name = "orrery"
+version = "0.1.0"
+edition = "2024"
+description = "A learning-oriented N-body gravity simulator built on Bevy ECS"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+bevy = "0.20"
+
+# Speeds up the dev build a lot: optimise dependencies (Bevy) even in debug builds,
+# but keep your own code unoptimised so debugging stays pleasant.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[lib]
+doctest = false
